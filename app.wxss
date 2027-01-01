@@ -1,4 +1,26 @@
-/**app.wxss**/
+/**app.wxss 全局样式与设计令牌（取自交接包 v19 原型 ui.css）**/
+
+page {
+  --paper: #f3efe6;
+  --ink: #292b26;
+  --jade: #7e826c;
+  --muted: #74766c;
+  --line: #dcd9cf;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* 宋体标题：iOS 用 Songti SC，Android 回退 serif */
+.ys-serif {
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-weight: 400;
+}
+
+/* 模板原样式，保留以免模板页样式异常 */
 .container {
   height: 100%;
   display: flex;
@@ -7,4 +29,4 @@
   justify-content: space-between;
   padding: 200rpx 0;
   box-sizing: border-box;
-} 
+}
