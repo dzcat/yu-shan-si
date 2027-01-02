@@ -101,8 +101,31 @@ Page({
         introVisible: true,
         introStage: 'playing'
       })
+      this.hideTabBar()
       this.startIntroTimer()
     }
+  },
+
+  onShow() {
+    // 开场覆盖层盖不住原生 tabBar，播放期间把它藏起来
+    if (this.data.introVisible) {
+      this.hideTabBar()
+    } else {
+      this.showTabBar()
+    }
+  },
+
+  hideTabBar() {
+    wx.hideTabBar({ animation: false, fail: () => {} })
+  },
+
+  showTabBar() {
+    wx.showTabBar({ animation: false, fail: () => {} })
+  },
+
+  // 出摊消息入口：切到公告 tab
+  goNotice() {
+    wx.switchTab({ url: '/pages/notice/notice' })
   },
 
   // ---------- 列表刷新 ----------
@@ -220,6 +243,7 @@ Page({
       this.introCloseTimer = setTimeout(() => {
         this.introCloseTimer = null
         this.setData({ introVisible: false })
+        this.showTabBar()
       }, INTRO_LEAVE_MS)
     }, INTRO_PLAY_MS)
   },
@@ -238,6 +262,7 @@ Page({
   skipIntro() {
     this.clearIntroTimers()
     this.setData({ introVisible: false })
+    this.showTabBar()
   },
 
   onHide() {

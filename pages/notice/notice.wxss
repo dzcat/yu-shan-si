@@ -1,0 +1,43 @@
+/* 公告页（占位） */
+
+.page {
+  padding-bottom: 30px;
+}
+
+.head {
+  padding: 24px 24px 6px;
+}
+
+.head-title {
+  font-family: var(--notes);
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.empty {
+  padding: 48px 24px 0;
+  text-align: center;
+}
+
+.empty-mark {
+  width: 32px;
+  margin: 0 auto 16px;
+  opacity: 0.55;
+}
+
+.empty-title {
+  font-family: var(--notes);
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.empty-desc {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}

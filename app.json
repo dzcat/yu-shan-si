@@ -1,6 +1,8 @@
 {
   "pages": [
     "pages/menu/menu",
+    "pages/notice/notice",
+    "pages/about/about",
     "pages/detail/detail",
     "pages/logs/logs"
   ],
@@ -10,6 +12,32 @@
     "navigationBarBackgroundColor": "#f3efe6",
     "backgroundColor": "#f3efe6",
     "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#74766c",
+    "selectedColor": "#292b26",
+    "backgroundColor": "#f3efe6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "酒单",
+        "iconPath": "assets/tab/tab-blank.png",
+        "selectedIconPath": "assets/tab/tab-dot.png"
+      },
+      {
+        "pagePath": "pages/notice/notice",
+        "text": "公告",
+        "iconPath": "assets/tab/tab-blank.png",
+        "selectedIconPath": "assets/tab/tab-dot.png"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "入肆",
+        "iconPath": "assets/tab/tab-blank.png",
+        "selectedIconPath": "assets/tab/tab-dot.png"
+      }
+    ]
   },
   "style": "v2",
   "componentFramework": "glass-easel",

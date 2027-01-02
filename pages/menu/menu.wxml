@@ -14,11 +14,11 @@
   </view>
 
   <!-- 出摊消息入口：暂无消息时显示入口，有消息时显示首条摘要 -->
-  <view class="ys-news-entry" wx:if="{{!notice}}">
+  <view class="ys-news-entry" wx:if="{{!notice}}" bindtap="goNotice">
     <text class="ys-news-title">出摊消息</text>
     <text class="ys-news-more">查看</text>
   </view>
-  <view class="ys-news-teaser" wx:else>
+  <view class="ys-news-teaser" wx:else bindtap="goNotice">
     <text class="ys-news-kind">{{notice.kindLabel}}</text>
     <text class="ys-news-title teaser-title">{{notice.title}}</text>
     <text class="ys-news-more">查看</text>

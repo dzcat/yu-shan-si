@@ -1,0 +1,11 @@
+<!-- 公告页（占位，下一步按原型补内容） -->
+<view class="page">
+  <view class="head">
+    <text class="head-title">公告</text>
+  </view>
+  <view class="empty">
+    <image class="empty-mark" src="/assets/dot.png" mode="widthFix"></image>
+    <view class="empty-title">还没有公告</view>
+    <view class="empty-desc">出摊消息会放在这里</view>
+  </view>
+</view>
