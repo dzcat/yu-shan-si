@@ -85,4 +85,15 @@
 
   <view class="footnote">概念酒图，非实拍</view>
 
+  <!-- 开场动画覆盖层：盖在酒单上方，播完淡出露出酒单 -->
+  <view class="intro intro-{{introStage}}" wx:if="{{introVisible}}">
+    <view class="intro-skip" bindtap="skipIntro">进入</view>
+    <view class="intro-mark">
+      <image class="intro-body" src="/assets/logo-body.png" mode="scaleToFill"></image>
+      <image class="intro-dot" src="/assets/logo-dot.png" mode="scaleToFill"></image>
+    </view>
+    <image class="intro-ridge" src="/assets/ridge.png" mode="widthFix"></image>
+    <image class="intro-aux-dot" src="/assets/dot.png" mode="widthFix"></image>
+  </view>
+
 </view>
