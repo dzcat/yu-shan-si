@@ -1,11 +1,99 @@
-<!-- 公告页（占位，下一步按原型补内容） -->
+<!-- 公告页（纯展示版，按 v19 原型的出摊消息样式） -->
 <view class="page">
+
   <view class="head">
     <text class="head-title">公告</text>
   </view>
-  <view class="empty">
+
+  <!-- 公告列表 -->
+  <view class="list" wx:if="{{list.length > 0}}">
+    <view
+      class="news-row"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+    >
+      <text class="row-meta">{{item.kindLabel}} · {{item.dateText}}</text>
+      <text class="row-title">{{item.title}}</text>
+      <text class="row-excerpt">{{item.body}}</text>
+    </view>
+    <view class="demo-note">示例公告，正式内容以运营方发布为准。</view>
+  </view>
+
+  <!-- 空状态（无公告时） -->
+  <view class="empty" wx:if="{{list.length === 0}}">
     <image class="empty-mark" src="/assets/dot.png" mode="widthFix"></image>
     <view class="empty-title">还没有公告</view>
     <view class="empty-desc">出摊消息会放在这里</view>
   </view>
+
+  <!-- 公告详情弹层（信纸样式） -->
+  <view class="detail-layer" wx:if="{{detail}}" catchtouchmove="noop">
+    <view class="detail-mask" bindtap="closeDetail"></view>
+    <view class="detail-sheet" catchtap="noop">
+      <view class="detail-head">
+        <text class="detail-head-title">出摊消息</text>
+        <view class="detail-close" bindtap="closeDetail">×</view>
+      </view>
+
+      <view class="news-letter">
+        <view class="news-meta">
+          <image class="news-logo" src="/assets/logo.png" mode="widthFix"></image>
+          <view class="news-meta-right">
+            <text>{{detail.kindLabel}}</text>
+            <text class="news-date">{{detail.dateText}}</text>
+          </view>
+        </view>
+
+        <view class="news-title">{{detail.title}}</view>
+
+        <view class="stall-info" wx:if="{{detail.kind === 'stall' && (detail.whenText || detail.whereText)}}">
+          <view class="stall-row" wx:if="{{detail.whenText}}">
+            <text class="stall-dt">时间</text>
+            <text class="stall-dd">{{detail.whenText}}</text>
+          </view>
+          <view class="stall-row" wx:if="{{detail.whereText}}">
+            <text class="stall-dt">地点</text>
+            <text class="stall-dd">{{detail.whereText}}</text>
+          </view>
+        </view>
+
+        <view class="news-body">{{detail.body}}</view>
+
+        <view class="news-wines" wx:if="{{detailProducts.length > 0}}">
+          <view
+            class="news-wine"
+            wx:for="{{detailProducts}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="goDrink"
+          >
+            <view class="news-wine-photo">
+              <image
+                wx:if="{{item.image.type === 'full'}}"
+                class="news-wine-full"
+                src="{{item.image.src}}"
+                mode="aspectFill"
+              ></image>
+              <view
+                wx:else
+                class="news-wine-sprite"
+                style="background-image:url({{item.image.src}});background-position:{{item.pos}};"
+              ></view>
+            </view>
+            <view class="news-wine-info">
+              <text class="news-wine-name">{{item.nameZh}}</text>
+              <text class="news-wine-taste">{{item.tasteShort}}</text>
+              <text class="news-wine-price">{{item.priceText}}</text>
+            </view>
+            <text class="news-wine-go">查看</text>
+          </view>
+        </view>
+
+        <image class="news-ridge" src="/assets/ridge.png" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+
 </view>

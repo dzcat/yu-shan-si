@@ -18,7 +18,7 @@ const TYPES = [
 const FLAVORS = ['全部', '清爽', '酸甜', '果香', '苦香', '醇厚', '辛香', '草本', '绵密']
 
 const TYPE_LABEL = { classic: '经典鸡尾酒', signature: '原创特调' }
-const KIND_LABEL = { stall: '出摊', new: '上新', note: '公告', contact: '入群' }
+const KIND_LABEL = { stall: '出摊安排', new: '酒款上新', note: '其他消息', contact: '入群与联系' }
 
 // cocktails.jpg 是 4x4 拼图，按索引算出背景定位百分比
 function spritePos(index) {
