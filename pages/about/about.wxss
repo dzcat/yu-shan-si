@@ -1,30 +1,256 @@
-/* 入肆页（占位） */
+/* 入肆页（纯展示版，按 v19 原型复刻） */
+@import "../notice/notice.wxss";
 
 .page {
-  padding-bottom: 30px;
+  padding-bottom: 0;
 }
 
-.head {
-  padding: 24px 24px 6px;
+.ys-page-pad {
+  padding: 25px 24px 28px;
 }
 
-.head-title {
+/* ---------- 头部：字标 + 英文/标语锁合 ---------- */
+.ys-about-head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 25px 0 17px 16px;
+  background: var(--paper);
+}
+
+.ys-about-logo {
+  width: 72px;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+
+.yb-about-lockup {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+}
+
+.yb-latin {
+  display: block;
+  width: 166px;
+  max-width: 100%;
+}
+
+.yb-about-slogan {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  margin-top: 18px;
+}
+
+/* ---------- 肆·小记 ---------- */
+.ys-about-editorial {
+  display: flex;
+  gap: 15px;
+  margin-top: 26px;
+}
+
+.ys-about-margin {
+  writing-mode: vertical-rl;
+  flex: none;
   font-family: var(--notes);
-  font-size: 26px;
-  line-height: 1.5;
-  letter-spacing: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 5px;
+  color: #798667;
+  padding-top: 7px;
+}
+
+.ys-about-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ys-about-story {
+  font-family: var(--notes);
+  font-size: 25px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+.ys-about-story > view {
+  display: block;
+}
+
+.ys-about-copy {
+  font-family: var(--notes);
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: 0.5px;
+  color: #68755b;
+}
+
+.ys-about-copy > view {
+  display: block;
+}
+
+/* ---------- 分隔与怎样选酒 ---------- */
+.ys-rule {
+  height: 0;
+  border-top: 1px solid var(--line);
+  margin: 27px 0;
+}
+
+.ys-how-title {
+  font-family: var(--notes);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
   color: var(--ink);
 }
 
-.placeholder {
-  padding: 48px 24px 0;
-  text-align: center;
+.ys-step {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-top: 23px;
 }
 
-.placeholder-title {
+.ys-step-no {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.8;
+  color: #7d8a6a;
+  flex: none;
+}
+
+.ys-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ys-step-title {
   font-family: var(--notes);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.7;
   letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.ys-step-desc {
+  font-family: var(--notes);
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.5px;
   color: var(--muted);
+  margin-top: 4px;
+}
+
+.ys-group-alternative {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #737c67;
+  margin: 22px 0;
+}
+
+/* ---------- 两个入口 ---------- */
+.ya-group-entry {
+  display: block;
+  min-height: 44px;
+  padding: 10px 0;
+  font-family: var(--notes);
+  font-size: 17px;
+  line-height: 1.5;
+  color: #607b49;
+  margin: 10px 0;
+  border-bottom: 1px solid #c2cdb3;
+  box-sizing: border-box;
+}
+
+.ys-news-history-link {
+  display: block;
+  min-height: 48px;
+  padding: 5px 0;
+  font-family: var(--notes);
+  font-size: 20px;
+  line-height: 1.5;
+  color: #516644;
+  border-bottom: 1px solid #b5bfa6;
+  box-sizing: border-box;
+}
+
+.ys-about-tail {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  margin: 32px -24px 10px;
+  opacity: 0.8;
+}
+
+/* ---------- 入群与联系弹窗 ---------- */
+.ya-contact-public {
+  margin: 22px 0 5px;
+  border-top: 1px solid #cdd6bf;
+  padding-top: 18px;
+}
+
+.ya-contact-group {
+  font-family: var(--notes);
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.6;
+  color: #4a6338;
+  margin: 0 0 12px;
+}
+
+.ya-contact-line {
+  font-family: var(--notes);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ya-contact-help {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #7a856b;
+  margin-top: 12px;
+}
+
+.ya-group-qr {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin: 20px auto 8px;
+  background: #fff;
+}
+
+.ys-news-empty {
+  font-family: var(--notes);
+  font-size: 16px;
+  line-height: 2;
+  padding: 15px 0 25px;
+  color: #6c7b5d;
+  white-space: pre-wrap;
+}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 370px) {
+  .ys-about-head {
+    gap: 24px;
+    padding-left: 4px;
+  }
+
+  .ys-about-story {
+    font-size: 22px;
+    letter-spacing: 0;
+  }
+
+  .ys-about-copy {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
 }
