@@ -1,0 +1,349 @@
+/* 酒款详情（纯展示版，按 v19 原型复刻） */
+
+.page {
+  padding-bottom: 96px;
+}
+
+/* ---------- 标题区 ---------- */
+.ys-detail-opening {
+  padding-top: 15px;
+}
+
+.ys-detail-title-block {
+  position: relative;
+  margin: 0 24px 22px 51px;
+  border-left: 1px solid #afb89c;
+  padding-left: 16px;
+}
+
+.ys-detail-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 8px;
+  font-family: var(--notes);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: #646e55;
+}
+
+.ys-detail-kicker .folio {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: #69785a;
+}
+
+.ys-detail-title {
+  font-family: var(--notes);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.4;
+  letter-spacing: 3px;
+  color: var(--ink);
+}
+
+.ys-en {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.6px;
+  color: #69755b;
+  margin-top: 3px;
+}
+
+/* ---------- 大图 ---------- */
+.ys-detail-image {
+  position: relative;
+  margin: 0 24px;
+  height: 243px;
+  overflow: hidden;
+  background: #ebe6dc;
+}
+
+.detail-photo-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.detail-photo-sprite {
+  width: 100%;
+  height: 100%;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #ebe6dc;
+}
+
+.ys-concept {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  background: rgba(245, 241, 232, 0.84);
+  color: #676c5f;
+  font-size: 10px;
+  padding: 2px 5px;
+}
+
+/* ---------- 正文 ---------- */
+.ys-page-pad {
+  padding: 25px 24px 28px;
+}
+
+.ys-detail-copy {
+  padding-top: 27px;
+}
+
+.ys-tasting-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ys-note-label {
+  writing-mode: vertical-rl;
+  flex: none;
+  border-left: 1px solid #9aa489;
+  padding-left: 6px;
+  font-family: var(--notes);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  color: #748263;
+  margin-top: 4px;
+}
+
+.ys-detail-lead {
+  font-family: var(--notes);
+  font-size: 19px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  margin: 0;
+  max-width: 275px;
+  color: #424c37;
+}
+
+.ys-description {
+  font-family: var(--notes);
+  font-size: 14px;
+  line-height: 2.05;
+  color: #626c55;
+  letter-spacing: 0.5px;
+  margin-top: 15px;
+  margin-left: 30px;
+}
+
+.ys-tags {
+  margin: 20px 0 0 30px;
+}
+
+.ys-tag {
+  font-family: var(--notes);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: #626c53;
+}
+
+.ys-specs {
+  display: flex;
+  gap: 32px;
+  padding: 19px 0;
+  margin: 24px 0;
+  border-top: 1px solid #cfd4c3;
+  border-bottom: 1px solid #cfd4c3;
+}
+
+.ys-spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.ys-spec-label {
+  display: block;
+  color: var(--muted);
+  font-family: var(--notes);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.ys-spec-value {
+  font-family: var(--notes);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.6px;
+  color: var(--ink);
+}
+
+/* ---------- 配方折叠 ---------- */
+.ys-recipe-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: var(--notes);
+  font-size: 17px;
+  line-height: 1.8;
+  letter-spacing: 2px;
+  padding: 5px 0;
+  color: var(--ink);
+}
+
+.ys-recipe-copy {
+  font-family: var(--notes);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.ys-recipe-note {
+  font-size: 10px;
+  color: #83867b;
+  line-height: 1.8;
+  margin-top: 9px;
+}
+
+.ys-footnote {
+  font-family: var(--notes);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 25px;
+}
+
+/* ---------- 底部价格栏 ---------- */
+.ys-detail-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 13px 24px calc(13px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.ys-price {
+  flex: none;
+  font-family: var(--notes);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  padding-top: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.ys-price-small {
+  display: block;
+  font-family: var(--notes);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  color: #737b65;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.ys-primary {
+  position: relative;
+  flex: 1;
+  min-height: 45px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #626f53;
+  color: #faf8f0;
+  text-align: center;
+  font-family: var(--notes);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 3px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.ys-primary::after {
+  content: "";
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  width: 4px;
+  height: 4px;
+  background: #c5ceb6;
+  transform: rotate(-12deg);
+}
+
+.ys-secondary {
+  min-height: 44px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c9cdbd;
+  color: #59624d;
+  text-align: center;
+  font-family: var(--notes);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 3px;
+  box-sizing: border-box;
+}
+
+/* ---------- 找不到酒款 ---------- */
+.detail-missing {
+  padding: 80px 24px 0;
+  text-align: center;
+}
+
+.detail-missing-title {
+  font-family: var(--notes);
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.detail-missing-desc {
+  margin: 10px 0 22px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 370px) {
+  .ys-detail-title-block {
+    margin-left: 38px;
+  }
+
+  .ys-detail-title {
+    font-size: 33px;
+  }
+
+  .ys-detail-image {
+    height: 218px;
+  }
+
+  .ys-detail-lead {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .ys-detail-actions {
+    gap: 12px;
+  }
+}

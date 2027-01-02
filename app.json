@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/menu/menu",
+    "pages/detail/detail",
     "pages/logs/logs"
   ],
   "window": {

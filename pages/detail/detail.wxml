@@ -1,0 +1,88 @@
+<!-- 酒款详情（纯展示版，按 v19 原型复刻） -->
+<view class="page">
+
+  <block wx:if="{{product}}">
+    <!-- 标题区 -->
+    <view class="ys-detail-opening">
+      <view class="ys-detail-title-block">
+        <view class="ys-detail-kicker">
+          <text>{{product.categoryLabel}}</text>
+          <text class="folio">NO. {{product.no}}</text>
+        </view>
+        <view class="ys-detail-title">{{product.nameZh}}</view>
+        <view class="ys-en">{{product.nameEn}}</view>
+      </view>
+
+      <!-- 大图 -->
+      <view class="ys-detail-image">
+        <image
+          wx:if="{{product.image.type === 'full'}}"
+          class="detail-photo-full"
+          src="{{product.image.src}}"
+          mode="aspectFill"
+        ></image>
+        <view
+          wx:else
+          class="detail-photo-sprite"
+          style="background-image:url({{product.image.src}});background-position:{{product.pos}};"
+        ></view>
+        <text class="ys-concept">概念酒图</text>
+      </view>
+    </view>
+
+    <!-- 正文 -->
+    <view class="ys-page-pad ys-detail-copy">
+      <view class="ys-tasting-note">
+        <text class="ys-note-label">风味</text>
+        <text class="ys-detail-lead">{{product.short}}</text>
+      </view>
+
+      <view class="ys-description">{{product.desc}}</view>
+
+      <view class="ys-tags">
+        <text class="ys-tag">{{product.flavorLine}}</text>
+      </view>
+
+      <view class="ys-specs">
+        <view class="ys-spec">
+          <text class="ys-spec-label">基酒</text>
+          <text class="ys-spec-value">{{product.baseSpirits}}</text>
+        </view>
+        <view class="ys-spec">
+          <text class="ys-spec-label">参考酒精度</text>
+          <text class="ys-spec-value">{{product.abv}}</text>
+        </view>
+      </view>
+
+      <view class="ys-recipe">
+        <view class="ys-recipe-toggle" bindtap="toggleRecipe">
+          <text>杯中有什么</text>
+          <text>{{showRecipe ? '−' : '＋'}}</text>
+        </view>
+        <view class="ys-recipe-body" wx:if="{{showRecipe}}">
+          <view class="ys-recipe-copy">{{product.recipe}}</view>
+          <view class="ys-recipe-note">配方与酒精度来自原始酒单，实际调制以店内为准。</view>
+        </view>
+      </view>
+
+      <view class="ys-footnote">酒款图片为概念图；配方与参考酒精度以实际调制为准。</view>
+    </view>
+
+    <!-- 底部栏：纯展示版只保留价格与返回，不做清单/加入清单 -->
+    <view class="ys-detail-actions">
+      <view class="ys-price">
+        <text>{{product.priceText}}</text>
+        <text class="ys-price-small">每杯</text>
+      </view>
+      <view class="ys-primary" bindtap="goBack">返回酒单</view>
+    </view>
+  </block>
+
+  <!-- 找不到对应酒款 -->
+  <view class="detail-missing" wx:if="{{!product}}">
+    <view class="detail-missing-title">没有找到这款酒</view>
+    <view class="detail-missing-desc">它可能已经下架了。</view>
+    <view class="ys-secondary" bindtap="goBack">返回酒单</view>
+  </view>
+
+</view>

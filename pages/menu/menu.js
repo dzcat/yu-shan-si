@@ -149,6 +149,13 @@ Page({
     this.refreshList()
   },
 
+  // 点击酒款卡片，带 id 跳到详情页
+  goDetail(e) {
+    const id = e.currentTarget.dataset.id
+    if (!id) return
+    wx.navigateTo({ url: '/pages/detail/detail?id=' + id })
+  },
+
   // ---------- 筛选 / 风味弹层 ----------
   openSheet(e) {
     const mode = e.currentTarget.dataset.mode || 'filter'
