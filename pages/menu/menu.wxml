@@ -1,89 +1,151 @@
-<!-- 酒单首页（静态版） -->
+<!-- 酒单首页（纯展示版，按 v19 原型复刻） -->
 <view class="page">
 
-  <!-- 品牌区：字标 + 文案 + 卧山 -->
-  <view class="hero">
-    <image class="hero-logo" src="/assets/logo.png" mode="widthFix"></image>
-    <view class="hero-copy">
-      <view class="hero-en">YUSHANSI</view>
-      <view class="hero-title ys-serif">玉山肆</view>
-      <view class="hero-sub">一杯一味</view>
-    </view>
-    <image class="hero-ridge" src="/assets/ridge.png" mode="widthFix"></image>
-  </view>
-
-  <!-- 出摊消息条（静态：暂无消息） -->
-  <view class="notice">
-    <image class="notice-dot" src="/assets/dot.png" mode="heightFix"></image>
-    <text class="notice-label">出摊</text>
-    <text class="notice-text">暂无出摊消息</text>
-    <text class="notice-arrow">›</text>
-  </view>
-
-  <!-- 标题 -->
-  <view class="menu-head">
-    <text class="menu-title ys-serif">酒单</text>
-  </view>
-
-  <!-- 分类（静态，下一步再做切换） -->
-  <view class="filters">
-    <view class="filter active">全部</view>
-    <view class="filter">经典</view>
-    <view class="filter">原创</view>
-  </view>
-
-  <!-- 酒单列表 -->
-  <view class="menu-list">
-
-    <!-- 第一款：通栏大图 -->
-    <view class="feature" wx:if="{{feature}}">
-      <view class="feature-photo">
-        <image
-          wx:if="{{feature.image.type === 'full'}}"
-          class="photo-full"
-          src="{{feature.image.src}}"
-          mode="aspectFill"
-        ></image>
-        <view
-          wx:else
-          class="sprite"
-          style="background-image:url({{feature.image.src}});background-position:{{feature.pos}};"
-        ></view>
+  <!-- 品牌区：竖排字标 + yushansi + 一杯，一味。 + 卧山 -->
+  <view class="ys-brand-hero">
+    <image class="ys-brand-logo" src="/assets/logo.png" mode="widthFix"></image>
+    <view class="ys-hero-copy">
+      <image class="yb-latin" src="/assets/latin.png" mode="widthFix"></image>
+      <view class="yb-slogan">
+        <image class="yb-slogan-img" src="/assets/slogan.png" mode="widthFix"></image>
       </view>
-      <view class="feature-meta">
-        <view class="feature-left">
-          <view class="drink-name ys-serif">{{feature.nameZh}}</view>
-          <view class="drink-en">{{feature.nameEn}}</view>
-          <view class="drink-taste">{{feature.tasteLine}}</view>
+    </view>
+    <image class="ys-hero-ridge" src="/assets/ridge.png" mode="widthFix"></image>
+  </view>
+
+  <!-- 出摊消息入口：暂无消息时显示入口，有消息时显示首条摘要 -->
+  <view class="ys-news-entry" wx:if="{{!notice}}">
+    <text class="ys-news-title">出摊消息</text>
+    <text class="ys-news-more">查看</text>
+  </view>
+  <view class="ys-news-teaser" wx:else>
+    <text class="ys-news-kind">{{notice.kindLabel}}</text>
+    <text class="ys-news-title teaser-title">{{notice.title}}</text>
+    <text class="ys-news-more">查看</text>
+  </view>
+
+  <!-- 酒单标题行：酒单 + 风味 + 筛选 -->
+  <view class="yn-menu-heading">
+    <text class="yn-menu-title">酒单</text>
+    <view class="yp-menu-actions">
+      <view class="yp-taste-entry" data-mode="flavor" bindtap="openSheet">
+        <image class="yp-taste-dot" src="/assets/dot.png" mode="widthFix"></image>
+        <text>风味</text>
+      </view>
+      <view class="ym-search-control" data-mode="filter" bindtap="openSheet">筛选</view>
+    </view>
+  </view>
+
+  <!-- 分类 tabs -->
+  <view class="yn-tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="yn-tab {{currentTab === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 当前生效的筛选条件 -->
+  <view class="ys-active-query" wx:if="{{hasFilter}}">
+    <text>{{activeText}}</text>
+    <text class="ys-clear" bindtap="clearFilter">清除</text>
+  </view>
+
+  <!-- 两列网格 -->
+  <view class="yn-menu-list" wx:if="{{list.length > 0}}">
+    <view class="yo-tile" wx:for="{{list}}" wx:key="id">
+      <view class="yn-drink">
+        <view class="yn-picture">
+          <view class="yn-picture-inner">
+            <image
+              wx:if="{{item.image.type === 'full'}}"
+              class="yn-photo-full"
+              src="{{item.image.src}}"
+              mode="aspectFill"
+            ></image>
+            <view
+              wx:else
+              class="yn-photo-sprite"
+              style="background-image:url({{item.image.src}});background-position:{{item.pos}};"
+            ></view>
+          </view>
+          <text wx:if="{{item.newEnabled}}" class="yc-new-badge">新品</text>
+          <text wx:elif="{{item.recommended && item.available}}" class="yn-recommend">推荐</text>
         </view>
+        <view class="yn-name">{{item.nameZh}}</view>
+        <view class="yn-taste">{{item.tasteShort}}</view>
+        <view class="yn-price">{{item.priceText}}</view>
       </view>
     </view>
-
-    <!-- 其余款：列表行 -->
-    <view class="row" wx:for="{{rows}}" wx:key="id">
-      <view class="row-photo">
-        <image
-          wx:if="{{item.image.type === 'full'}}"
-          class="photo-full"
-          src="{{item.image.src}}"
-          mode="aspectFill"
-        ></image>
-        <view
-          wx:else
-          class="sprite"
-          style="background-image:url({{item.image.src}});background-position:{{item.pos}};"
-        ></view>
-      </view>
-      <view class="row-content">
-        <view class="drink-name row-name ys-serif">{{item.nameZh}}</view>
-        <view class="drink-en">{{item.nameEn}}</view>
-        <view class="drink-taste">{{item.tasteLine}}</view>
-      </view>
-    </view>
-
   </view>
 
-  <view class="footnote">概念酒图，非实拍</view>
+  <!-- 空状态 -->
+  <view class="yn-empty" wx:if="{{list.length === 0}}">
+    <image class="yn-empty-mark" src="/assets/dot.png" mode="widthFix"></image>
+    <view class="yn-empty-title">{{emptyTitle}}</view>
+    <view class="yn-empty-desc">可以先看看今天能点的酒。</view>
+    <view class="yn-empty-btn" bindtap="browseToday">看看今日可点</view>
+  </view>
+
+  <view class="yn-menu-footer">
+    <text>{{footerText}}</text>
+  </view>
+
+  <!-- 筛选 / 风味弹层 -->
+  <view class="sheet-layer" wx:if="{{sheetOpen}}">
+    <view class="sheet-mask" bindtap="closeSheet" catchtouchmove="noop"></view>
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">{{sheetMode === 'flavor' ? '选择风味' : '筛选酒款'}}</text>
+        <view class="sheet-close" bindtap="closeSheet">×</view>
+      </view>
+
+      <block wx:if="{{sheetMode === 'flavor'}}">
+        <view class="ys-choice-label">选择喜欢的风味</view>
+      </block>
+      <block wx:else>
+        <view class="ys-field">
+          <view class="ys-field-label">酒名 / 基酒 / 材料</view>
+          <input
+            class="ys-input"
+            placeholder="例如：莫吉托、金酒"
+            placeholder-class="ys-input-placeholder"
+            maxlength="60"
+            value="{{draftQuery}}"
+            bindinput="onQueryInput"
+          />
+        </view>
+        <view class="ys-choice-label">酒款类型</view>
+        <view class="type-options">
+          <view
+            wx:for="{{typeOptions}}"
+            wx:key="key"
+            class="type-option {{draftType === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="chooseDraftType"
+          >{{item.label}}</view>
+        </view>
+        <view class="ys-choice-label">风味</view>
+      </block>
+
+      <view class="ys-chip-group">
+        <view
+          wx:for="{{flavorOptions}}"
+          wx:key="*this"
+          class="ys-chip {{draftFlavor === item ? 'active' : ''}}"
+          data-key="{{item}}"
+          bindtap="chooseDraftFlavor"
+        >{{item}}</view>
+      </view>
+
+      <view class="ys-sheet-actions">
+        <view class="ys-secondary" bindtap="resetDraft">重置</view>
+        <view class="ys-primary" bindtap="applySheet">查看酒款</view>
+      </view>
+    </view>
+  </view>
 
   <!-- 开场动画覆盖层：盖在酒单上方，播完淡出露出酒单 -->
   <view class="intro intro-{{introStage}}" wx:if="{{introVisible}}">

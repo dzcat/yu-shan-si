@@ -6,6 +6,7 @@ page {
   --jade: #7e826c;
   --muted: #74766c;
   --line: #dcd9cf;
+  --notes: "Songti SC", "Noto Serif SC", "SimSun", serif;
 
   background: var(--paper);
   color: var(--ink);
@@ -16,7 +17,7 @@ page {
 
 /* 宋体标题：iOS 用 Songti SC，Android 回退 serif */
 .ys-serif {
-  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-family: var(--notes);
   font-weight: 400;
 }
 
