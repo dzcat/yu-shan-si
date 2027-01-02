@@ -1,0 +1,88 @@
+<!-- 酒单首页（静态版） -->
+<view class="page">
+
+  <!-- 品牌区：字标 + 文案 + 卧山 -->
+  <view class="hero">
+    <image class="hero-logo" src="/assets/logo.png" mode="widthFix"></image>
+    <view class="hero-copy">
+      <view class="hero-en">YUSHANSI</view>
+      <view class="hero-title ys-serif">玉山肆</view>
+      <view class="hero-sub">一杯一味</view>
+    </view>
+    <image class="hero-ridge" src="/assets/ridge.png" mode="widthFix"></image>
+  </view>
+
+  <!-- 出摊消息条（静态：暂无消息） -->
+  <view class="notice">
+    <image class="notice-dot" src="/assets/dot.png" mode="heightFix"></image>
+    <text class="notice-label">出摊</text>
+    <text class="notice-text">暂无出摊消息</text>
+    <text class="notice-arrow">›</text>
+  </view>
+
+  <!-- 标题 -->
+  <view class="menu-head">
+    <text class="menu-title ys-serif">酒单</text>
+  </view>
+
+  <!-- 分类（静态，下一步再做切换） -->
+  <view class="filters">
+    <view class="filter active">全部</view>
+    <view class="filter">经典</view>
+    <view class="filter">原创</view>
+  </view>
+
+  <!-- 酒单列表 -->
+  <view class="menu-list">
+
+    <!-- 第一款：通栏大图 -->
+    <view class="feature" wx:if="{{feature}}">
+      <view class="feature-photo">
+        <image
+          wx:if="{{feature.image.type === 'full'}}"
+          class="photo-full"
+          src="{{feature.image.src}}"
+          mode="aspectFill"
+        ></image>
+        <view
+          wx:else
+          class="sprite"
+          style="background-image:url({{feature.image.src}});background-position:{{feature.pos}};"
+        ></view>
+      </view>
+      <view class="feature-meta">
+        <view class="feature-left">
+          <view class="drink-name ys-serif">{{feature.nameZh}}</view>
+          <view class="drink-en">{{feature.nameEn}}</view>
+          <view class="drink-taste">{{feature.tasteLine}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 其余款：列表行 -->
+    <view class="row" wx:for="{{rows}}" wx:key="id">
+      <view class="row-photo">
+        <image
+          wx:if="{{item.image.type === 'full'}}"
+          class="photo-full"
+          src="{{item.image.src}}"
+          mode="aspectFill"
+        ></image>
+        <view
+          wx:else
+          class="sprite"
+          style="background-image:url({{item.image.src}});background-position:{{item.pos}};"
+        ></view>
+      </view>
+      <view class="row-content">
+        <view class="drink-name row-name ys-serif">{{item.nameZh}}</view>
+        <view class="drink-en">{{item.nameEn}}</view>
+        <view class="drink-taste">{{item.tasteLine}}</view>
+      </view>
+    </view>
+
+  </view>
+
+  <view class="footnote">概念酒图，非实拍</view>
+
+</view>

@@ -1,0 +1,234 @@
+/* 酒单首页（静态版） */
+
+.page {
+  padding-bottom: 26px;
+}
+
+/* ---------- 品牌区 ---------- */
+.hero {
+  position: relative;
+  height: 201px;
+  overflow: hidden;
+}
+
+.hero-logo {
+  position: absolute;
+  left: 39px;
+  top: 17px;
+  width: 72px;
+}
+
+.hero-copy {
+  position: absolute;
+  left: 157px;
+  top: 25px;
+}
+
+.hero-en {
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.hero-title {
+  font-size: 27px;
+  letter-spacing: 4px;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+
+.hero-sub {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.hero-ridge {
+  position: absolute;
+  width: 440px;
+  left: -15px;
+  bottom: -28px;
+  opacity: 0.82;
+}
+
+/* ---------- 出摊消息条 ---------- */
+.notice {
+  margin: 6px 24px 0;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.notice-dot {
+  width: 10px;
+  height: 7px;
+  flex: none;
+  margin-right: 8px;
+}
+
+.notice-label {
+  color: var(--muted);
+  flex: none;
+  margin-right: 8px;
+}
+
+.notice-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-arrow {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+/* ---------- 标题 ---------- */
+.menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23px 24px 0;
+}
+
+.menu-title {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+/* ---------- 分类 ---------- */
+.filters {
+  display: flex;
+  align-items: center;
+  margin: 10px 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter {
+  min-height: 42px;
+  padding: 10px 0;
+  margin-right: 22px;
+  font-size: 12px;
+  color: var(--muted);
+  position: relative;
+  white-space: nowrap;
+}
+
+.filter.active {
+  color: var(--ink);
+}
+
+.filter.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--jade);
+}
+
+/* ---------- 列表 ---------- */
+.menu-list {
+  padding: 17px 24px 22px;
+}
+
+.feature {
+  width: 100%;
+  display: block;
+}
+
+.feature-photo {
+  position: relative;
+  height: 182px;
+  overflow: hidden;
+  background: #e6dfd2;
+}
+
+.photo-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 4x4 拼图切片 */
+.sprite {
+  width: 100%;
+  height: 100%;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  background-color: #ece7dd;
+}
+
+.feature-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 13px 0 19px;
+}
+
+.drink-name {
+  font-size: 21px;
+  letter-spacing: 1px;
+  line-height: 1.45;
+}
+
+.drink-en {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.drink-taste {
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  color: #696e5c;
+  margin-top: 11px;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row-photo {
+  flex: none;
+  width: 87px;
+  height: 96px;
+  overflow: hidden;
+  background-color: #ece7dd;
+  margin-right: 15px;
+}
+
+.row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 18px;
+}
+
+.footnote {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 15px;
+}
